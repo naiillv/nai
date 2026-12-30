@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #23192d 0%, #0f0c14 70%);
+      color: #f6efe9;
+      font-family: 'Tajawal', sans-serif;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 36px 26px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .subtitle { font-size: 0.95rem; color: #d8c8be; margin-bottom: 10px; }
+
+    /* الأسطوانة الدوارة */
+    .vinyl-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 18px 0 8px;
+    }
+    .vinyl {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #e8c7b0 0 14%, #5e2230 15% 28%, transparent 29%),
+        repeating-radial-gradient(circle, #18181b 0px, #18181b 3px, #242429 4px, #18181b 5px);
+      border: 3px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      animation: spin 6s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 24px 0;
+    }
+    .box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 14px 6px;
+    }
+    .num { font-size: 1.7rem; font-weight: 700; display: block; }
+    .lbl { font-size: 0.8rem; color: #cbb9ae; }
+    .locked-note { font-size: 0.95rem; color: #e7d9cf; line-height: 1.8; }
+
+    #giftMessage {
+      display: none;
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      line-height: 2;
+      color: #fff6ee;
+      white-space: pre-line;
+      text-align: right;
+    }
+    .player-wrap { margin-top: 20px; opacity: 0.95; }
+    iframe { width: 100%; height: 120px; border: 0; border-radius: 12px; }
+    .sc-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #d8c8be;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="subtitle">هدية صغيرة تحمل من قلبي لك الكثير ❣️ • 2027</p>
+
+    <div class="vinyl-wrap">
+      <div class="vinyl" aria-hidden="true"></div>
+    </div>
+
+    <div id="countdownSection">
+      <div class="countdown">
+        <div class="box"><span class="num" id="days">00</span><span class="lbl">يوم</span></div>
+        <div class="box"><span class="num" id="hours">00</span><span class="lbl">ساعة</span></div>
+        <div class="box"><span class="num" id="minutes">00</span><span class="lbl">دقيقة</span></div>
+        <div class="box"><span class="num" id="seconds">00</span><span class="lbl">ثانية</span></div>
+      </div>
+      <p class="locked-note">الرسالة مقفلة بقفل الوقت وتفتح تلقائياً مع بداية 1 يناير 2027 بتوقيت السعودية.</p>
+    </div>
+
+    <section id="giftMessage"></section>
+
+    <div class="player-wrap">
+      <iframe
+        src="https://w.soundcloud.com/player/?url=https%3A//on.soundcloud.com/RZPiZJwOzsxiBwsusB&auto_play=false&visual=false"
+        allow="autoplay"
+        title="SoundCloud Player">
+      </iframe>
+      <a class="sc-link" href="https://on.soundcloud.com/RZPiZJwOzsxiBwsusB" target="_blank" rel="noopener">فتح الأغنية في SoundCloud</a>
+    </div>
+  </main>
+
+  <script>
+    const targetTime = new Date("2027-01-01T00:00:00+03:00").getTime();
+    const secretMessage = `
+   إلى حبيب عُمري ومع بداية سنة جديدة..
+
+ما أدري من وين أبدأ، ولا كيف أرتّب كل الكلام اللي بخاطري عشان أوصلك شعوري مثل ما هو، لكن أعرف إنّي ما أبي تمر بداية سنة جديدة من غير ما أقول لك كم أنت تعني لي.
+سنة راحت، وأخذت معها أيام وتفاصيل كثيرة، لكن من أجمل الأشياء اللي بقيت فيها وجودك. يمكن ما كانت كل أيامنا مثالية، ويمكن مرّت علينا لحظات انشغلنا فيها أو اختلفنا أو ما عرفنا نعبّر فيها بالشكل الصحيح، لكن رغم كل شيء، كان فيه شيء ثابت بقلبي إني أحب وجودك بحياتي، وأحب إنك أنت الشخص اللي أرجع له وأقول له عن أبسط تفاصيل يومي، حتى الأشياء اللي يمكن ما تعني لأحد غيري أي شيء.
+أحب عفويتك، وطريقتك بالكلام، وضحكتك اللي تجي من أشياء بسيطة، وأحب سوالفنا اللي تبدأ بموضوع وتنتهي بموضوع ثاني تمامًا، وأحب حتى طقطقتك اللي أحيانًا ما أعرف أرد عليها إلا بعد ما تنتهي السالفة. أحب إنّي أقدر أكون على طبيعتي معك، من غير ما أفكر كثير بكلامي أو أحاول أكون شخص ثاني عشان اعجبك.
+وأبيك تعرف يا زوزي إن وجودك مو مجرد شيء تعوّدت عليه، ولا شخص صار جزء من روتيني وخلاص. أنت شخص أقدّر وجوده وأحمد ربي عليه، وشخص أتمنى له الخير من قلبي، حتى في الأيام اللي ما أكون فيها قريبة منك أو ما أعرف وش يدور في بالك. يهمني تكون بخير، وتوصل لكل شيء تتمناه، وتشوف من الأيام ما يليق بقلبك وتعبك، ما أقدر أوعدك إن كل شيء بيكون سهل، ولا إننا ما بنختلف أو نمر بأيام ما تكون مثل ما نبي، لكن أقدر أقول لك إنّي ما أبي علاقتنا تكون مرتبطة بيوم حلو أو ظرف مناسب. أبيها تكون اختيار يتجدد، ومودة تكبر مع الوقت، وثقة ما تهزّها التفاصيل الصغيرة. أبي نكبر ومعنا ذكرياتنا، ونرجع بعد سنين نضحك على أشياء صارت بيننا ونقول: تذكر يوم كنا كذا؟ 
+ومع بداية 2027، أتمنى تكون سنة خفيفة عليك، مليانة بالأشياء اللي تفرّح قلبك، سنة تحقق فيها أشياء انتظرتها كثير، وتلقى فيها راحة بالك قبل كل شيء. أتمنى ما ينطفي حماسك لأي شيء تحبه، ولا تفقد شغفك، وأتمنى كل خطوة تخطيها تقرّبك من المكان اللي تحلم تكون فيه
+وأنا؟ أتمنى أكون موجودة في كثير من أيامك الجاية، أشاركك فرحتك، وأسمع أخبارك، وأكون من الأشخاص اللي تحب ترجع لهم مهما كان يومك طويل. أتمنى نعيش تفاصيل كثيرة سوا، مو شرط تكون أشياء كبيرة أو استثنائية، يكفيني سوالف آخر الليل وتطول من غير ما نحس بالوقت ، وضحكة تجي بوقتها، وأيام عادية تصير حلوة لمجرد إننا شاركناها مع بعض
+ولو سألتني وش أتمنى مع بداية هالسنة، بقول لك إنّي أتمنى ما يكون هذا آخر عام نبدأه سوا، ولا آخر مرة أكتب لك فيها كلام من قلبي مع بداية سنة جديدة أبي أشوفنا في سنوات كثيرة قدّام، وكل مرة نكون أقرب وأوعى ونقدر نفهم بعض.
+كل عام وأنت بخير يادنيتي ودنياي وكل عام وأنت الشخص اللي أختاره من بين كل هالدنيا، مو لأن ما فيها غيرك، لكن لأن قلبي عرفك ولقى فيك شي ما يبي يستبدله بأحد 
+أحبك، وأتمنى لك عمر مليان بالخير، وأتمنى لي من هالعمر أيام كثيرة معك 
+كل عام وانا احبك اكثر مما تتخيل  `;
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    const countdownSection = document.getElementById("countdownSection");
+    const giftMessageEl = document.getElementById("giftMessage");
+
+    const pad = (n) => String(n).padStart(2, "0");
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      if (diff <= 0) {
+        countdownSection.style.display = "none";
+        giftMessageEl.textContent = secretMessage;
+        giftMessageEl.style.display = "block";
+        return;
+      }
+
+      daysEl.textContent = pad(Math.floor(diff / 86400000));
+      hoursEl.textContent = pad(Math.floor((diff / 3600000) % 24));
+      minutesEl.textContent = pad(Math.floor((diff / 60000) % 60));
+      secondsEl.textContent = pad(Math.floor((diff / 1000) % 60));
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
